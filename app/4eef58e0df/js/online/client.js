@@ -16,7 +16,7 @@ export const GAME_GONE = "La partida ya no está disponible.";
 
 const EMPTY_LOBBY = { seeks: [], invites: [], people: [], games: [], adjourned: [], live: [] };
 const MOVES_SIZE = 10;
-const POPUP_KINDS = ["started", "ending", "final"];
+const POPUP_KINDS = ["started", "ending", "final", "removed"];
 
 class OnlineClient {
   constructor() {
@@ -304,6 +304,7 @@ class OnlineClient {
   }
 
   async handle(e) {
+    if (e.t === "pong") return;
     const handler = HANDLERS[e.t];
     if (handler) await handler(this, e);
     this.changed();
